@@ -50,7 +50,64 @@ class Program
         Console.Write("Müşteri adını giriniz: ");
         string musteri = Console.ReadLine();
 
-        Console.WriteLine(musteri + " - " + plaka);
+
+        Console.Write("Araç(1-Ekonomik 2-Sedan 3-SUV 4-Motosiklet): ");
+        string aracTipi = Console.ReadLine();
+
+        double fiyat = 0;
+        switch(aracTipi)
+        {
+            case "1":
+                fiyat = 1000;
+                break;
+            case "2":
+                fiyat = 1500;
+                break;
+            case "3":
+                fiyat = 2000;
+                break;
+            case "4":
+                fiyat = 700;
+                break;
+            default:
+                Console.WriteLine("Geçersiz araç tipi!");
+                return;
+        }
+        int gun = 0;
+        while (gun <= 0 )
+        {
+            Console.Write("Kaç gün kiralanacak?: ");
+            int.TryParse(Console.ReadLine(), out gun);
+        }
+        double sigorta = 0;
+        Console.Write("Sigorta yaptırmak ister misiniz? (E/H): ");
+        string cevap = Console.ReadLine().ToUpper();
+        if (cevap == "E")
+        {
+            sigorta = 500;
+        }
+        else if (cevap == "H")
+        {
+            sigorta = 0;
+        }
+        else if (cevap != "H")
+        {
+            Console.WriteLine("Geçersiz cevap! Sigorta yaptırılmadı.");
+        }
+
+        double kira = fiyat * gun ;
+
+        double indirim = 0;
+        if (gun >=10)
+        {
+            indirim = kira * 0.10;
+        }
+        double netkira = kira + sigorta - indirim;
+        Console.WriteLine($"Toplam kira: {netkira} TL (Sigorta: {sigorta} TL, İndirim: {indirim} TL), günlük fiyat : {fiyat}");
+        plakalar[kayitSayisi] = plaka;
+        musteriler[kayitSayisi] = musteri;
+        tutarlar[kayitSayisi] = netkira;    
+        kayitSayisi++;
     }
 
     static void AracListele()
