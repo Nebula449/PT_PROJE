@@ -44,7 +44,13 @@ class Program
 
     static void AracKayit()
     {
+        if (kayitSayisi >= 50)
+        {
+            Console.WriteLine("Kayıt kapasitesi doldu. Yeni kayıt eklenemez.");
+            return;
+        }
         Console.Write("Plaka giriniz: ");
+
         string plaka = Console.ReadLine();
 
         Console.Write("Müşteri adını giriniz: ");
@@ -103,7 +109,12 @@ class Program
             indirim = kira * 0.10;
         }
         double netkira = kira + sigorta - indirim;
-        Console.WriteLine($"Toplam kira: {netkira} TL (Sigorta: {sigorta} TL, İndirim: {indirim} TL), günlük fiyat : {fiyat}");
+
+        Console.WriteLine($"Günlük fiyat: {fiyat} TL");
+        Console.WriteLine($"Sigorta farkı: {sigorta} TL");
+        Console.WriteLine($"İndirim: {indirim} TL");
+        Console.WriteLine($"Net tutar: {netkira} TL");
+
         plakalar[kayitSayisi] = plaka;
         musteriler[kayitSayisi] = musteri;
         tutarlar[kayitSayisi] = netkira;    
