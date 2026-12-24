@@ -123,11 +123,42 @@ class Program
 
     static void AracListele()
     {
-        Console.WriteLine("Yapılacak");   
+        if (kayitSayisi == 0)
+        {
+            Console.WriteLine("Henüz kayıt yok.");
+            return;
+        }
+
+        Console.WriteLine("Kayıtlı Araçlar:");
+
+        // 3. KİŞİ - 1. commit: for ile plaka, müşteri ve tutarı yazdır
+        // 3. KİŞİ - 2. commit: dizilerin kopyasını Array.Sort ile tutara göre sırala
+
+        Console.WriteLine($"Toplam gelir: {ToplamGelir(0)} TL");
+    }
+
+    // Kayıtların tutarlarını kendini çağırarak toplar
+    static double ToplamGelir(int i)
+    {
+        if (i >= kayitSayisi)
+        {
+            return 0;
+        }
+        return tutarlar[i] + ToplamGelir(i + 1);
     }
 
     static void Ara()
     {
-        Console.WriteLine("Yapılacak");   
+        if (kayitSayisi == 0)
+        {
+            Console.WriteLine("Henüz kayıt yok.");
+            return;
+        }
+
+        // TURAN 1. COMMİT
+        // Aranacak kelimeyi sor, for ile plakalarda ara (ToUpper, Contains)
+
+        // TURAN 2. COMMİT
+        // Müşteri adında da ara, hiç yoksa "Kayıt bulunamadı" yaz
     }
 }
