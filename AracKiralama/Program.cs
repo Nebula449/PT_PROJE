@@ -79,11 +79,11 @@ class Program
                 Console.WriteLine("Geçersiz araç tipi!");
                 return;
         }
-        int gun = 0;
-        while (gun <= 0 )
+        int gün = 0;
+        while (gün <= 0 )
         {
             Console.Write("Kaç gün kiralanacak?: ");
-            int.TryParse(Console.ReadLine(), out gun);
+            int.TryParse(Console.ReadLine(), out gün);
         }
         double sigorta = 0;
         Console.Write("Sigorta yaptırmak ister misiniz? (E/H): ");
@@ -101,10 +101,10 @@ class Program
             Console.WriteLine("Geçersiz cevap! Sigorta yaptırılmadı.");
         }
 
-        double kira = fiyat * gun ;
+        double kira = fiyat * gün ;
 
         double indirim = 0;
-        if (gun >=10)
+        if (gün >=10)
         {
             indirim = kira * 0.10;
         }
