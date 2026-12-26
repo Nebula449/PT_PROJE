@@ -155,18 +155,25 @@ class Program
             return;
         }
 
+        // TURAN 1. COMMİT
         Console.Write("Aranacak kelimeyi giriniz: ");
         string aranan = Console.ReadLine().ToUpper();
+        bool bulundu = false;
 
         for (int i = 0; i < kayitSayisi; i++)
         {
-            if (plakalar[i].ToUpper().Contains(aranan))
+            // TURAN 2. COMMİT
+            if (plakalar[i].ToUpper().Contains(aranan) || musteriler[i].ToUpper().Contains(aranan))
             {
                 Console.WriteLine($"Plaka: {plakalar[i]} - Müşteri: {musteriler[i]} - Tutar: {tutarlar[i]} TL");
+                bulundu = true;
             }
         }
 
-        // TURAN 2. COMMİT
-        // Müşteri adında da ara, hiç yoksa "Kayıt bulunamadı" yaz
+        if (!bulundu)
+        {
+            Console.WriteLine("Kayıt bulunamadı");
+        }
+    
     }
 }
