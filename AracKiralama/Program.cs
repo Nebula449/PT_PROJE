@@ -156,9 +156,24 @@ class Program
         }
 
         // TURAN 1. COMMİT
-        // Aranacak kelimeyi sor, for ile plakalarda ara (ToUpper, Contains)
+        Console.Write("Aranacak kelimeyi giriniz: ");
+        string aranan = Console.ReadLine().ToUpper();
+        bool bulundu = false;
 
-        // TURAN 2. COMMİT
-        // Müşteri adında da ara, hiç yoksa "Kayıt bulunamadı" yaz
+        for (int i = 0; i < kayitSayisi; i++)
+        {
+            // TURAN 2. COMMİT
+            if (plakalar[i].ToUpper().Contains(aranan) || musteriler[i].ToUpper().Contains(aranan))
+            {
+                Console.WriteLine($"Plaka: {plakalar[i]} - Müşteri: {musteriler[i]} - Tutar: {tutarlar[i]} TL");
+                bulundu = true;
+            }
+        }
+
+        if (!bulundu)
+        {
+            Console.WriteLine("Kayıt bulunamadı");
+        }
+    
     }
 }
