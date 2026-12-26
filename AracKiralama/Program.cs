@@ -131,8 +131,22 @@ class Program
 
         Console.WriteLine("Kayıtlı Araçlar:");
 
-        // 3. KİŞİ - 1. commit: for ile plaka, müşteri ve tutarı yazdır
-        // 3. KİŞİ - 2. commit: dizilerin kopyasını Array.Sort ile tutara göre sırala
+        double[] siraliTutar = new double[kayitSayisi];
+        int[] kayitNo = new int[kayitSayisi];
+
+        for (int i = 0; i < kayitSayisi; i++)
+        {
+            siraliTutar[i] = tutarlar[i];
+            kayitNo[i] = i;
+        }
+
+        Array.Sort(siraliTutar, kayitNo);
+
+        for (int i = 0; i < kayitSayisi; i++)
+        {
+            int no = kayitNo[i];
+            Console.WriteLine($"{plakalar[no]} - {musteriler[no]} - {tutarlar[no]} TL");
+        }
 
         Console.WriteLine($"Toplam gelir: {ToplamGelir(0)} TL");
     }
@@ -155,14 +169,14 @@ class Program
             return;
         }
 
-        // TURAN 1. COMMİT
+       
         Console.Write("Aranacak kelimeyi giriniz: ");
         string aranan = Console.ReadLine().ToUpper();
         bool bulundu = false;
 
         for (int i = 0; i < kayitSayisi; i++)
         {
-            // TURAN 2. COMMİT
+            
             if (plakalar[i].ToUpper().Contains(aranan) || musteriler[i].ToUpper().Contains(aranan))
             {
                 Console.WriteLine($"Plaka: {plakalar[i]} - Müşteri: {musteriler[i]} - Tutar: {tutarlar[i]} TL");
