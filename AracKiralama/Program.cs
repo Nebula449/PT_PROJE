@@ -155,8 +155,16 @@ class Program
             return;
         }
 
-        // TURAN 1. COMMİT
-        // Aranacak kelimeyi sor, for ile plakalarda ara (ToUpper, Contains)
+        Console.Write("Aranacak kelimeyi giriniz: ");
+        string aranan = Console.ReadLine().ToUpper();
+
+        for (int i = 0; i < kayitSayisi; i++)
+        {
+            if (plakalar[i].ToUpper().Contains(aranan))
+            {
+                Console.WriteLine($"Plaka: {plakalar[i]} - Müşteri: {musteriler[i]} - Tutar: {tutarlar[i]} TL");
+            }
+        }
 
         // TURAN 2. COMMİT
         // Müşteri adında da ara, hiç yoksa "Kayıt bulunamadı" yaz
